@@ -27,7 +27,7 @@ Here are the platforms we support so far. Follow the link to install the plugin:
 
 | Platform | Install |
 |---|---|
-| WooCommerce | [WordPress.org](https://wordpress.org/plugins/bestprice-analytics-integration/) |
+| WooCommerce | [WordPress.org](https://wordpress.org/plugins/bestprice-analytics-integration/)<br>[Installation instructions](woocommerce/README.md) |
 | Magento | [Magento 2.x — v1.0.6](https://www.bestprice.gr/public/assets/360/magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip)<br>[Installation instructions](magento/README.md) |
 | CS-Cart | [Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html)<br>[CS-Cart 4.x — v1.0.5](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.5.zip)<br>[Installation instructions](cscart/README.md) |
 | PrestaShop | [Unified Plugin (1.7.x, 8.x, 9.1) — v1.1.0](https://www.bestprice.gr/public/360-plugins/prestashop/unified/prestashop_bestprice360-unified-1.1.0.zip) *(recommended)*<br>[Legacy Plugin (1.6.x) — v1.0.6](https://www.bestprice.gr/public/360-plugins/prestashop/prestashop_bestpriceanalytics-1.6x-1.7x-8.x-1.0.6.zip)<br>[Installation instructions](prestashop/README.md) |

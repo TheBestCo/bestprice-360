@@ -2,13 +2,13 @@
 
 | CS-Cart | Add-on | Download |
 |---|---|---|
-| 4.x (Multi-Vendor and Ultimate) | bestprice_analytics 1.0.5 | [CS-Cart Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html) or [cs-cart-bestpriceanalytics_4.x-1.0.5.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.5.zip) |
+| 4.x (Multi-Vendor and Ultimate) | bestprice_analytics 1.0.6 | [CS-Cart Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html) or [cs-cart-bestpriceanalytics_4.x-1.0.6.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.6.zip) |
 
 ---
 
 ## Installation
 
-1. Download [cs-cart-bestpriceanalytics_4.x-1.0.5.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.5.zip).
+1. Download [cs-cart-bestpriceanalytics_4.x-1.0.6.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.6.zip).
 2. In your CS-Cart admin go to **Add-ons >> Manage add-ons**, click the **+** button at the top right and upload the zip.
 3. Open the **BestPrice 360º** add-on, fill in the [settings](#settings) and click **Save**.
 

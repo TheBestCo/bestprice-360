@@ -29,7 +29,7 @@ Here are the platforms we support so far. Follow the link to install the plugin:
 |---|---|
 | WooCommerce | [WordPress.org](https://wordpress.org/plugins/bestprice-analytics-integration/)<br>[Installation instructions](woocommerce/README.md) |
 | Magento | [Magento 2.x — v1.0.6](https://www.bestprice.gr/public/assets/360/magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip)<br>[Installation instructions](magento/README.md) |
-| CS-Cart | [Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html)<br>[CS-Cart 4.x — v1.0.5](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.5.zip)<br>[Installation instructions](cscart/README.md) |
+| CS-Cart | [Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html)<br>[CS-Cart 4.x — v1.0.6](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.6.zip)<br>[Installation instructions](cscart/README.md) |
 | PrestaShop | [Unified Plugin (1.7.x, 8.x, 9.1) — v1.1.0](https://www.bestprice.gr/public/360-plugins/prestashop/unified/prestashop_bestprice360-unified-1.1.0.zip) *(recommended)*<br>[Legacy Plugin (1.6.x) — v1.0.6](https://www.bestprice.gr/public/360-plugins/prestashop/prestashop_bestpriceanalytics-1.6x-1.7x-8.x-1.0.6.zip)<br>[Installation instructions](prestashop/README.md) |
 | OpenCart | [Marketplace](https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=38118)<br>[Installation instructions](opencart/README.md) |
 
@@ -200,9 +200,15 @@ analytics.subscribe('checkout_completed', async (event) => {
             return m;
         }, {});
 
+        // A sandbox may deny either storage API. A failed identity lookup
+        // must never prevent checkout delivery or discard a signed token.
         let bpSessionValue = bpAttrs.bp_cookie_session;
-        if (!bpSessionValue) bpSessionValue = await browser.cookie.get(cookieName);
-        if (!bpSessionValue) bpSessionValue = await browser.localStorage.getItem('__bpgid');
+        if (!bpSessionValue) {
+            try { bpSessionValue = await browser.cookie.get(cookieName); } catch {}
+        }
+        if (!bpSessionValue) {
+            try { bpSessionValue = await browser.localStorage.getItem('__bpgid'); } catch {}
+        }
 
         const bpClickToken = bpAttrs.bp_click_token || "";
 
@@ -259,17 +265,35 @@ analytics.subscribe('checkout_completed', async (event) => {
             throw new Error('checkout_completed event has no line item with a usable id, quantity, and price');
         }
 
-        const response = await fetch('https://www.bestprice.gr/api/order', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(bpQueue),
-            keepalive: true
-        });
-
-        if (!response || !response.ok) {
-            throw new Error(`BestPrice order request failed${response ? ` (${response.status})` : ''}`);
+        // Keep the original order ID and basket on retry. Large requests and
+        // a full keepalive budget need an ordinary fetch.
+        const body = JSON.stringify(bpQueue);
+        const small = typeof TextEncoder !== 'undefined' && new TextEncoder().encode(body).length < 60000;
+        for (let attempt = 0; attempt < 2; attempt++) {
+            let receipt;
+            try {
+                const response = await fetch('https://www.bestprice.gr/api/order', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body,
+                    keepalive: small && attempt === 0
+                });
+                if (!response.ok) {
+                    if (!attempt && (response.status >= 500 || response.status === 408)) continue;
+                    break;
+                }
+                receipt = await response.json();
+            } catch {
+                continue;
+            }
+            if (receipt?.error) break;
+            const tracked = receipt?.order?.is_saved === true && !receipt.order.error;
+            const account = receipt?.userOrder;
+            if (tracked && account?.retryable !== true) return;
+            if (!receipt?.order && account?.should_login) break;
+            if (receipt?.order?.error && receipt.order.error !== 'ORDER_NOT_SAVED') break;
         }
-
+        throw new Error('BestPrice order delivery was not confirmed');
     } catch (e) {
         console.error('BestPrice Tracking Error:', e);
     }
@@ -279,6 +303,11 @@ analytics.subscribe('checkout_completed', async (event) => {
 *Replace `BESTPRICE_360_KEY_HERE` with the merchant's key. If it hasn't been provided by the BestPrice Team, you can find it [here](https://merchants.bestprice.gr/account/360).*
 
 4. Click **Save** and then **Connect**.
+
+When checking your installation, inspect the JSON response to `/api/order` on a test checkout.
+The merchant receipt is `order.is_saved: true`. The separate `userOrder` result describes
+the shopper’s BestPrice account. A login prompt alone does not confirm merchant tracking.
+To update an existing pixel, edit it in place so only one pixel subscribes to checkout events.
 
 > [!NOTE]
 > The pixel sends the Shopify **variant ID** as `productId`. Make sure the

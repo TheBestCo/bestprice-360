@@ -2,15 +2,19 @@
 
 | CS-Cart | Add-on | Download |
 |---|---|---|
-| 4.x (Multi-Vendor and Ultimate) | bestprice_analytics 1.0.6 | [CS-Cart Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html) or [cs-cart-bestpriceanalytics_4.x-1.0.6.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.6.zip) |
+| 4.x (Multi-Vendor and Ultimate) | bestprice_analytics | [CS-Cart Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html) or [current ZIP address](https://www.bestprice.gr/public/360-plugins/cscart/4.x/link.txt) |
 
 ---
 
 ## Installation
 
-1. Download [cs-cart-bestpriceanalytics_4.x-1.0.6.zip](https://www.bestprice.gr/public/360-plugins/cscart/4.x/cs-cart-bestpriceanalytics_4.x-1.0.6.zip).
+1. Download the add-on from the [marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html). To download from BestPrice, open the [current ZIP address](https://www.bestprice.gr/public/360-plugins/cscart/4.x/link.txt) and paste the URL shown into your browser.
 2. In your CS-Cart admin go to **Add-ons >> Manage add-ons**, click the **+** button at the top right and upload the zip.
 3. Open the **BestPrice 360º** add-on, fill in the [settings](#settings) and click **Save**.
+
+### Updating an existing store
+
+Check the [published version](https://www.bestprice.gr/public/360-plugins/cscart/4.x/version.txt) against the version in **Extension Updates**. Version 1.0.6 fixes split orders and product names containing quotes or line breaks. After updating, check that tracking is enabled and that your key and product ID setting still match your store.
 
 ## Settings
 

@@ -2,7 +2,9 @@
 
 | Magento | Module | Download |
 |---|---|---|
-| 2.x | BestPrice_BestPriceAnalytics 1.0.6 | [magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip](https://www.bestprice.gr/public/assets/360/magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip) |
+| 2.x (incl. 2.4.7 / 2.4.8 & PHP 8.1–8.4) | BestPrice_BestPriceAnalytics 1.1.0 | [magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip](https://www.bestprice.gr/public/360-plugins/magento/2.x/magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip) |
+
+`v1.1.0` includes PHP 8.1–8.4 compatibility, Magento 2.4.7+ strict checkout CSP whitelist (`etc/csp_whitelist.xml`) and inline nonce support (`$secureRenderer`), payment method reporting, tax-inclusive item/shipping pricing, and a default `feedid` configuration.
 
 ---
 
@@ -10,7 +12,7 @@
 
 The module is installed from the server, with access to the store files and the Magento command line.
 
-1. Download [magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip](https://www.bestprice.gr/public/assets/360/magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip).
+1. Download [magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip](https://www.bestprice.gr/public/360-plugins/magento/2.x/magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip).
 2. In your Magento root folder create the folder `app/code/BestPrice/BestPriceAnalytics` and extract the contents of the zip into it, so that `registration.php` is at `app/code/BestPrice/BestPriceAnalytics/registration.php`.
 3. From the Magento root folder run:
 
@@ -21,14 +23,43 @@ The module is installed from the server, with access to the store files and the 
    ```
 
    If your store runs in production mode, also run `bin/magento setup:di:compile` and `bin/magento setup:static-content:deploy` before `cache:flush`.
-4. In the Magento admin go to **Stores >> Configuration >> BestPrice >> BestPrice 360 Analytics**, fill in the [settings](#settings) and click **Save Config**.
+4. In the Magento admin go to **Stores >> Configuration >> BestPrice >> BestPrice 360º**, fill in the [settings](#settings) and click **Save Config**.
 
 ## Settings
 
 | Setting | What to enter |
 |---|---|
 | Enabled | **Yes** |
-| BestPrice 360 Analytics ID | Your BestPrice 360 key (e.g. `BP-XXXXX-XXXXXXXXXX`). You can find it [here](https://merchants.bestprice.gr/account/360). |
-| Select Feed Id | The product field you use as the product ID in your BestPrice XML feed: Product ID or Product SKU. It must be the same field as in the feed. |
+| BestPrice 360º ID | Your BestPrice 360 key (e.g. `BP-XXXXX-XXXXXXXXXX`). You can find it [here](https://merchants.bestprice.gr/account/360). |
+| Select Feed Id | The product field you use as the product ID in your BestPrice XML feed: Product ID or Product SKU (defaults to Product ID). It must be the same field as in the feed. |
 
-If **Enabled** is **No**, or **BestPrice 360 Analytics ID** is empty, the tracking script is not added to your store and no orders are sent to BestPrice 360º.
+If **Enabled** is **No**, or **BestPrice 360º ID** is empty, the tracking script is not added to your store and no orders are sent to BestPrice 360º.
+
+---
+
+## Lightweight quick-install via GTM or existing Skroutz Analytics (Magento 1, Magento 2 & Hyvä)
+
+If you run **Magento 1**, a **Hyvä** storefront, or cannot deploy a Composer/PHP module right away, and your checkout success page **already** emits either:
+
+- **Google Analytics 4 (`dataLayer`)** `purchase` ecommerce events (e.g. via GTM, Hyvä, WeltPixel, Mageplaza GTM), **or**
+- **Skroutz Analytics** (`skroutz_analytics` / `sa`) `addOrder` + `addItem` calls
+
+with product IDs matching your BestPrice XML feed, BestPrice 360 automatically reads the completed order from those signals once the base loader snippet is present:
+
+1. Deploy the base BestPrice 360 snippet (replacing `BESTPRICE_360_KEY_HERE` with your key from [merchants.bestprice.gr/account/360](https://merchants.bestprice.gr/account/360)) on **all pages including the checkout success page** — via a **Google Tag Manager** Custom HTML tag (All Pages trigger) or **Magento Admin >> Content >> Design >> Configuration >> HTML Head / Footer**:
+
+   ```html
+   <script>
+   (function (a, b, c, d, s) {a.__bp360 = c;a[c] = a[c] || function (){(a[c].q = a[c].q || []).push(arguments);};
+   s = b.createElement('script'); s.async = true; s.src = d; s.charset = 'utf-8'; (b.body || b.head).appendChild(s);})
+   (window, document, 'bp', 'https://360.bestprice.gr/360.js');
+
+   bp('connect', 'BESTPRICE_360_KEY_HERE');
+   </script>
+   ```
+
+2. **Magento 1 (RWD themes):** RWD defines a global `bp` object for responsive breakpoints. Use `bpa` instead of `bp` in the snippet above (see [Global `bp` variable conflict](../README.md#snippet)).
+3. **Magento 2.4.7+ strict CSP:** If you install via GTM or admin scripts instead of the `v1.1.0` module, ensure `*.bestprice.gr` is allowed in your Content Security Policy (`script-src`, `connect-src`, `frame-src`, `img-src`, `style-src`).
+
+> [!NOTE]
+> For Magento 2 stores, the `v1.1.0` module above is still recommended when possible because it ships the CSP whitelist + nonce support, explicit feed-ID selection, and direct payment-method reporting out of the box.

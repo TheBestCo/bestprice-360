@@ -28,7 +28,7 @@ Here are the platforms we support so far. Follow the link to install the plugin:
 | Platform | Install |
 |---|---|
 | WooCommerce | [WordPress.org](https://wordpress.org/plugins/bestprice-analytics-integration/)<br>[Installation instructions](woocommerce/README.md) |
-| Magento | [Magento 2.x — v1.0.6](https://www.bestprice.gr/public/assets/360/magento_bestprice_bestpriceanalytics_2.x-1.0.6.zip)<br>[Installation instructions](magento/README.md) |
+| Magento | [Magento 2.x — v1.1.0](https://www.bestprice.gr/public/360-plugins/magento/2.x/magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip)<br>[Installation instructions](magento/README.md) |
 | CS-Cart | [Marketplace](https://marketplace.cs-cart.com/bestprice-analytics-360.html)<br>[CS-Cart 4.x download and installation](cscart/README.md) |
 | PrestaShop | [Unified Plugin (1.7.x, 8.x, 9.x up to 9.2) — v1.1.1](https://www.bestprice.gr/public/360-plugins/prestashop/unified/prestashop_bestprice360-unified-1.1.1.zip) *(recommended)*<br>[Legacy Plugin (1.6.x) — v1.0.6](https://www.bestprice.gr/public/360-plugins/prestashop/prestashop_bestpriceanalytics-1.6x-1.7x-8.x-1.0.6.zip)<br>[Installation instructions](prestashop/README.md) |
 | OpenCart | [Marketplace](https://www.opencart.com/index.php?route=marketplace/extension/info&extension_id=38118)<br>[Installation instructions](opencart/README.md) |
@@ -162,7 +162,14 @@ bp('connect', 'BESTPRICE_360_KEY_HERE');
 
 1. Go to **Settings > Customer Events**
 2. Click **Add custom pixel** → name it `BestPrice 360` → **Add pixel**
-3. Paste this code:
+3. Under **Customer privacy**:
+   - Set **Permission** to **Not required**
+   - Set **Data sale** to **Data collected does not qualify as data sale**
+
+> [!IMPORTANT]
+> Shopify sets **Permission** to **Required** (Marketing / Analytics) by default on new Custom Pixels. Leaving it on **Required** silently blocks the pixel's `checkout_completed` callback for visitors who have not explicitly opted into analytics/marketing cookies — causing BestPrice 360 to miss orders even when the pixel code is installed and connected.
+
+4. Paste this code:
 
 ```javascript
 analytics.subscribe('checkout_completed', async (event) => {
@@ -302,7 +309,7 @@ analytics.subscribe('checkout_completed', async (event) => {
 
 *Replace `BESTPRICE_360_KEY_HERE` with the merchant's key. If it hasn't been provided by the BestPrice Team, you can find it [here](https://merchants.bestprice.gr/account/360).*
 
-4. Click **Save** and then **Connect**.
+5. Click **Save** and then **Connect**.
 
 When checking your installation, inspect the JSON response to `/api/order` on a test checkout.
 The merchant receipt is `order.is_saved: true`. The separate `userOrder` result describes

@@ -4,7 +4,7 @@
 |---|---|---|
 | 2.x (incl. 2.4.7 / 2.4.8 & PHP 8.1–8.4) | BestPrice_BestPriceAnalytics 1.1.0 | [magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip](https://www.bestprice.gr/public/360-plugins/magento/2.x/magento_bestprice_bestpriceanalytics_2.x-1.1.0.zip) |
 
-`v1.1.0` includes PHP 8.1–8.4 compatibility, Magento 2.4.7+ strict checkout CSP whitelist (`etc/csp_whitelist.xml`) and inline nonce support (`$secureRenderer`), payment method reporting, tax-inclusive item/shipping pricing, and a default `feedid` configuration.
+`v1.1.0` includes PHP 8.1–8.4 and Magento 2.3/2.4 compatibility, Magento 2.4.7+ strict checkout CSP whitelist (`etc/csp_whitelist.xml` covering `*.bestprice.gr` and `bestprice.gr`) and inline nonce support (`$secureRenderer`), payment method reporting, discount-aware tax-inclusive item/shipping pricing, and a default `feedid` configuration.
 
 ---
 
@@ -59,7 +59,7 @@ with product IDs matching your BestPrice XML feed, BestPrice 360 automatically r
    ```
 
 2. **Magento 1 (RWD themes):** RWD defines a global `bp` object for responsive breakpoints. Use `bpa` instead of `bp` in the snippet above (see [Global `bp` variable conflict](../README.md#snippet)).
-3. **Magento 2.4.7+ strict CSP:** If you install via GTM or admin scripts instead of the `v1.1.0` module, ensure `*.bestprice.gr` is allowed in your Content Security Policy (`script-src`, `connect-src`, `frame-src`, `img-src`, `style-src`).
+3. **Magento 2.4.7+ strict CSP:** If you install via GTM or admin scripts instead of the `v1.1.0` module, ensure `*.bestprice.gr` and `bestprice.gr` are allowed in your Content Security Policy (`script-src`, `connect-src`, `frame-src`, `img-src`, `style-src`).
 
 > [!NOTE]
 > For Magento 2 stores, the `v1.1.0` module above is still recommended when possible because it ships the CSP whitelist + nonce support, explicit feed-ID selection, and direct payment-method reporting out of the box.

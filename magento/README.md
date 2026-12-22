@@ -13,6 +13,8 @@ Magento 1, an older Magento 2, or no access to the server? See [Install without 
 
 ## Installation
 
+Steps 2 and 3 need access to your server (SSH). If you don't have it, ask your developer or hosting provider.
+
 1. Download the zip from the table above.
 2. In your Magento root folder, create `app/code/BestPrice/BestPriceAnalytics` and extract the zip into it, so that `registration.php` is at `app/code/BestPrice/BestPriceAnalytics/registration.php`. When upgrading, replace the old files.
 3. From the Magento root folder run:
@@ -29,11 +31,17 @@ Magento 1, an older Magento 2, or no access to the server? See [Install without 
 
 In the Magento admin go to **Stores > Configuration > BestPrice > BestPrice 360º**, fill in the settings and click **Save Config**. Use the scope switcher (top left) to set different values per website or store view.
 
+If a field is greyed out, untick **Use system value** next to it.
+
+Your store's **Base Currency** must be **Euro**: order amounts are sent in the base currency.
+
 | Setting | What to enter |
 |---|---|
 | Enabled | **Yes** |
 | BestPrice 360º ID | Your BestPrice 360 key (e.g. `BP-XXXXX-XXXXXXXXXX`), from [merchants.bestprice.gr/account/360](https://merchants.bestprice.gr/account/360). |
 | Select Feed Id | Product ID or Product SKU: the same field you use as the product ID in your BestPrice XML feed (default: Product ID). For configurable and grouped products, the variation that was bought is sent. |
+
+After saving, if Magento reports an invalid cache, go to **System > Cache Management** and click **Flush Magento Cache**.
 
 If **Enabled** is **No** or the **BestPrice 360º ID** is empty, nothing is added to your store and no orders are sent.
 
